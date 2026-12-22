@@ -62,6 +62,8 @@ interface EffectOptions {
 }
 ```
 
+The container should have `position: relative` (or another positioned layout) so the effect fills that element correctly. A density of `0` disables particles/clouds.
+
 ### Individual Effect Functions
 
 ```typescript

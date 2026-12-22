@@ -1,3 +1,5 @@
+import { clamp } from './utils';
+
 export interface EffectOptions {
   intensity?: number; // 0-100
   windSpeed?: number; // 0-100
@@ -11,8 +13,9 @@ export function mount(opts: EffectOptions): () => void {
   const root = document.createElement('div');
   root.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none';
 
-  const density = opts.density ?? 40; // 0..100
-  const count = Math.max(4, Math.round(6 + density / 10));
+  const density = clamp(opts.density, 40);
+  const wind = clamp(opts.windSpeed, 10);
+  const count = Math.round(density / 10);
   const isNight = opts.mode === 'night';
 
   for (let i = 0; i < count; i++) {
@@ -20,7 +23,7 @@ export function mount(opts: EffectOptions): () => void {
     const baseLeft = Math.random() * 80; // starting left %
     const top = 5 + Math.random() * 70;  // top %
     const scale = 0.6 + Math.random() * 0.9;
-    const duration = 30 + Math.random() * 30; // seconds
+    const duration = Math.max(8, 60 - wind * 0.35) + Math.random() * 20; // seconds
     const delay = (Math.random() * -duration).toFixed(2);
 
     // cloud body

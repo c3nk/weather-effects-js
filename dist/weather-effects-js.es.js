@@ -1,97 +1,112 @@
-function h(e) {
-  const t = document.createElement("div");
-  t.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
-  const r = Math.round(((e.density ?? 40) + 80) * 1.5);
-  for (let n = 0; n < r; n++) {
-    const i = document.createElement("i"), s = Math.random() * 100, o = Math.round(8 + Math.random() * 14), d = (Math.random() * -2).toFixed(2), l = 0.9 - Math.min(0.6, (e.intensity ?? 60) / 200) + Math.random() * 0.6;
-    i.style.cssText = `position:absolute;top:-10%;left:${s}%;width:1px;height:${o}px;background:rgba(30,58,138,.85);opacity:${0.35 + Math.random() * 0.55};animation:rainFall ${l}s ${d}s linear infinite`, t.appendChild(i);
+function c(t, e) {
+  const i = Number.isFinite(t) ? t : e;
+  return Math.min(100, Math.max(0, i));
+}
+function y(t) {
+  const e = document.createElement("div");
+  e.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
+  const i = c(t.intensity, 60), a = c(t.density, 40), o = c(t.windSpeed, 10), d = Math.round(a * 2.7), s = t.mode === "night" ? "rgba(147,197,253,.85)" : "rgba(30,58,138,.85)";
+  for (let n = 0; n < d; n++) {
+    const u = document.createElement("i"), h = Math.random() * 100, l = Math.round(8 + Math.random() * 14), m = (Math.random() * -2).toFixed(2), p = 0.9 - Math.min(0.6, i / 200) + Math.random() * 0.6, f = (o * 0.35).toFixed(1);
+    u.style.cssText = `position:absolute;top:-10%;left:${h}%;width:1px;height:${l}px;background:${s};opacity:${0.35 + Math.random() * 0.55};--wind-drift:${f}vw;animation:rainFall ${p}s ${m}s linear infinite`, e.appendChild(u);
   }
-  const a = document.createElement("style");
-  return a.textContent = "@keyframes rainFall{to{transform:translate3d(0,120vh,0)}}", e.container.appendChild(a), e.container.appendChild(t), () => {
-    a.remove(), t.remove();
+  const r = document.createElement("style");
+  return r.textContent = "@keyframes rainFall{to{transform:translate3d(var(--wind-drift),120vh,0)}}", t.container.appendChild(r), t.container.appendChild(e), () => {
+    r.remove(), e.remove();
   };
 }
-function p(e) {
-  const t = document.createElement("div");
-  t.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
-  const r = Math.round(((e.density ?? 40) + 60) * 1.2);
-  for (let n = 0; n < r; n++) {
-    const i = document.createElement("i"), s = Math.random() * 100, o = (1.5 + Math.random() * 2.5).toFixed(1), d = (Math.random() * -3).toFixed(2), l = 3.5 - Math.min(2, (e.intensity ?? 50) / 40) + Math.random();
-    i.style.cssText = `position:absolute;top:-10%;left:${s}%;width:${o}px;height:${o}px;background:#fff;border-radius:9999px;opacity:${0.6 + Math.random() * 0.4};animation:snowFall ${l}s ${d}s linear infinite`, t.appendChild(i);
+function x(t) {
+  const e = document.createElement("div");
+  e.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
+  const i = c(t.intensity, 50), a = c(t.density, 40), o = c(t.windSpeed, 10), d = Math.round(a * 1.2);
+  for (let r = 0; r < d; r++) {
+    const n = document.createElement("i"), u = Math.random() * 100, h = (1.5 + Math.random() * 2.5).toFixed(1), l = (Math.random() * -3).toFixed(2), m = 3.5 - Math.min(2, i / 40) + Math.random(), p = (o * 0.6).toFixed(1);
+    n.style.cssText = `position:absolute;top:-10%;left:${u}%;width:${h}px;height:${h}px;background:#fff;border-radius:9999px;opacity:${0.6 + Math.random() * 0.4};--wind-drift:${p}vw;animation:snowFall ${m}s ${l}s linear infinite`, e.appendChild(n);
   }
-  const a = document.createElement("style");
-  return a.textContent = "@keyframes snowFall{to{transform:translate3d(0,110vh,0)}}", e.container.appendChild(a), e.container.appendChild(t), () => {
-    a.remove(), t.remove();
+  const s = document.createElement("style");
+  return s.textContent = "@keyframes snowFall{to{transform:translate3d(var(--wind-drift),110vh,0)}}", t.container.appendChild(s), t.container.appendChild(e), () => {
+    s.remove(), e.remove();
   };
 }
-function y(e) {
-  const t = document.createElement("div");
-  t.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
-  const r = 6 + Math.round((e.intensity ?? 50) / 6), a = (i, s) => {
-    const o = document.createElement("div");
-    return o.style.cssText = `position:absolute;inset:-10%;background:radial-gradient(60% 40% at 50% 20%, rgba(255,255,255,.5), transparent 60%),radial-gradient(70% 50% at 20% 80%, rgba(255,255,255,.45), transparent 60%);filter:blur(${r}px);opacity:.52;animation:fogMove ${i > 1 ? 16 : 12}s ${-s}s ease-in-out infinite alternate`, o;
+function g(t) {
+  const e = document.createElement("div");
+  e.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
+  const i = c(t.intensity, 50), a = c(t.windSpeed, 10), o = 6 + Math.round(i / 6), d = 5 + a / 2, s = 0.25 + i / 200, r = (u, h) => {
+    const l = document.createElement("div"), m = t.mode === "night" ? "rgba(203,213,225,.42)" : "rgba(255,255,255,.5)";
+    return l.style.cssText = `position:absolute;inset:-10%;background:radial-gradient(60% 40% at 50% 20%, ${m}, transparent 60%),radial-gradient(70% 50% at 20% 80%, ${m}, transparent 60%);filter:blur(${o}px);opacity:${s};--fog-start:-${d}%;--fog-end:${d}%;animation:fogMove ${u > 1 ? 16 : 12}s ${-h}s ease-in-out infinite alternate`, l;
   };
-  t.appendChild(a(1, Math.random() * 10)), t.appendChild(a(1.4, Math.random() * 14));
+  e.appendChild(r(1, Math.random() * 10)), e.appendChild(r(1.4, Math.random() * 14));
   const n = document.createElement("style");
-  return n.textContent = "@keyframes fogMove{from{transform:translateX(-10%)} to{transform:translateX(10%)}}", e.container.appendChild(n), e.container.appendChild(t), () => {
-    n.remove(), t.remove();
+  return n.textContent = "@keyframes fogMove{from{transform:translateX(var(--fog-start))} to{transform:translateX(var(--fog-end))}}", t.container.appendChild(n), t.container.appendChild(e), () => {
+    n.remove(), e.remove();
   };
 }
-function f(e) {
-  const t = document.createElement("div");
-  t.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none;display:grid;place-items:center";
-  const r = 140 + Math.round((e.intensity ?? 60) / 3), a = 30 + Math.round((e.intensity ?? 60) * 0.8), n = document.createElement("div");
-  return n.style.width = `${r}px`, n.style.height = `${r}px`, n.style.borderRadius = "9999px", n.style.background = "rgba(255,200,0,.9)", n.style.boxShadow = `0 0 ${a}px ${Math.max(20, a / 2)}px rgba(255,191,0,.35)`, t.appendChild(n), e.container.appendChild(t), () => {
-    t.remove();
+function v(t) {
+  const e = document.createElement("div");
+  e.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none;display:grid;place-items:center";
+  const i = 140 + Math.round((t.intensity ?? 60) / 3), a = 30 + Math.round((t.intensity ?? 60) * 0.8), o = document.createElement("div");
+  return o.style.width = `${i}px`, o.style.height = `${i}px`, o.style.borderRadius = "9999px", o.style.background = "rgba(255,200,0,.9)", o.style.boxShadow = `0 0 ${a}px ${Math.max(20, a / 2)}px rgba(255,191,0,.35)`, e.appendChild(o), t.container.appendChild(e), () => {
+    e.remove();
   };
 }
-function x(e) {
-  const t = document.createElement("div");
-  t.style.cssText = "position:absolute;inset:0;pointer-events:none";
-  const r = document.createElement("div");
-  r.style.cssText = "position:absolute;inset:0;background:rgba(255,255,255,0);mix-blend-mode:screen", t.appendChild(r), e.container.appendChild(t);
+function b(t) {
+  const e = document.createElement("div");
+  e.style.cssText = "position:absolute;inset:0;pointer-events:none";
+  const i = document.createElement("div");
+  i.style.cssText = "position:absolute;inset:0;background:rgba(255,255,255,0);mix-blend-mode:screen", e.appendChild(i), t.container.appendChild(e);
   let a = 0;
-  function n() {
-    r.style.background = "rgba(255,255,255,.9)", setTimeout(() => {
-      r.style.background = "rgba(255,255,255,0)";
+  const o = /* @__PURE__ */ new Set();
+  function d() {
+    i.style.background = "rgba(255,255,255,.9)";
+    const n = window.setTimeout(() => {
+      i.style.background = "rgba(255,255,255,0)", o.delete(n);
     }, 100);
+    o.add(n);
   }
-  const i = Math.max(500, 2400 - Math.min(90, e.intensity ?? 50) * 16);
+  const s = c(t.intensity, 50), r = Math.max(500, 2400 - s * 16);
   return a = window.setInterval(() => {
-    n(), Math.random() < 0.35 && setTimeout(n, 120);
-  }, i), () => {
-    a && clearInterval(a), t.remove();
+    if (d(), Math.random() < 0.35) {
+      const n = window.setTimeout(() => {
+        o.delete(n), d();
+      }, 120);
+      o.add(n);
+    }
+  }, r), () => {
+    a && clearInterval(a), o.forEach(clearTimeout), o.clear(), e.remove();
   };
 }
-function b(e) {
-  const t = document.createElement("div");
-  t.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
-  const r = e.density ?? 40, a = Math.max(4, Math.round(6 + r / 10)), n = e.mode === "night";
-  for (let s = 0; s < a; s++) {
-    const o = document.createElement("div"), d = Math.random() * 80, l = 5 + Math.random() * 70, c = 0.6 + Math.random() * 0.9, m = 30 + Math.random() * 30, u = (Math.random() * -m).toFixed(2);
-    o.style.position = "absolute", o.style.left = d + "%", o.style.top = l + "%", o.style.width = 200 * c + "px", o.style.height = 80 * c + "px", o.style.borderRadius = "999px", o.style.filter = "blur(0.4px)", o.style.opacity = String(0.5 + Math.random() * 0.3), o.style.background = n ? "rgba(203,213,225,.9)" : "rgba(148,163,184,.9)", o.style.boxShadow = "40px 10px 0 10px currentColor, 90px -5px 0 16px currentColor, 120px 8px 0 12px currentColor", o.style.color = n ? "rgba(203,213,225,.65)" : "rgba(148,163,184,.65)", o.style.animation = `cloudDrift ${m}s ${u}s linear infinite`, t.appendChild(o);
+function w(t) {
+  const e = document.createElement("div");
+  e.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
+  const i = c(t.density, 40), a = c(t.windSpeed, 10), o = Math.round(i / 10), d = t.mode === "night";
+  for (let r = 0; r < o; r++) {
+    const n = document.createElement("div"), u = Math.random() * 80, h = 5 + Math.random() * 70, l = 0.6 + Math.random() * 0.9, m = Math.max(8, 60 - a * 0.35) + Math.random() * 20, p = (Math.random() * -m).toFixed(2);
+    n.style.position = "absolute", n.style.left = u + "%", n.style.top = h + "%", n.style.width = 200 * l + "px", n.style.height = 80 * l + "px", n.style.borderRadius = "999px", n.style.filter = "blur(0.4px)", n.style.opacity = String(0.5 + Math.random() * 0.3), n.style.background = d ? "rgba(203,213,225,.9)" : "rgba(148,163,184,.9)", n.style.boxShadow = "40px 10px 0 10px currentColor, 90px -5px 0 16px currentColor, 120px 8px 0 12px currentColor", n.style.color = d ? "rgba(203,213,225,.65)" : "rgba(148,163,184,.65)", n.style.animation = `cloudDrift ${m}s ${p}s linear infinite`, e.appendChild(n);
   }
-  const i = document.createElement("style");
-  return i.textContent = "@keyframes cloudDrift{from{transform:translateX(-20vw)}to{transform:translateX(40vw)}}", e.container.appendChild(i), e.container.appendChild(t), () => {
-    i.remove(), t.remove();
+  const s = document.createElement("style");
+  return s.textContent = "@keyframes cloudDrift{from{transform:translateX(-20vw)}to{transform:translateX(40vw)}}", t.container.appendChild(s), t.container.appendChild(e), () => {
+    s.remove(), e.remove();
   };
 }
-function g(e, t) {
-  return {
-    rain: h,
-    snow: p,
-    fog: y,
-    sun: f,
-    lightning: x,
-    cloudy: b
-  }[e](t);
+function M(t, e) {
+  const a = {
+    rain: y,
+    snow: x,
+    fog: g,
+    sun: v,
+    lightning: b,
+    cloudy: w
+  }[t];
+  if (!a)
+    throw new TypeError(`Unknown weather effect: ${String(t)}`);
+  return a(e);
 }
 export {
-  g as createWeatherEffect,
-  b as mountCloudy,
-  y as mountFog,
-  x as mountLightning,
-  h as mountRain,
-  p as mountSnow,
-  f as mountSun
+  M as createWeatherEffect,
+  w as mountCloudy,
+  g as mountFog,
+  b as mountLightning,
+  y as mountRain,
+  x as mountSnow,
+  v as mountSun
 };

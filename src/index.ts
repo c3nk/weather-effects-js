@@ -31,5 +31,9 @@ export function createWeatherEffect(type: EffectType, options: EffectOptions) {
     cloudy: mountCloudy,
   };
 
-  return effects[type](options);
+  const mountEffect = effects[type];
+  if (!mountEffect) {
+    throw new TypeError(`Unknown weather effect: ${String(type)}`);
+  }
+  return mountEffect(options);
 }

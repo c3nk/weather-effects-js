@@ -1,3 +1,5 @@
+import { clamp } from './utils';
+
 export interface EffectOptions {
   intensity?: number;
   windSpeed?: number;
@@ -14,16 +16,33 @@ export function mount(opts: EffectOptions): () => void {
   root.appendChild(flash);
   opts.container.appendChild(root);
   let timer = 0 as number | undefined;
+  const pendingFlashes = new Set<number>();
   function strike() {
     flash.style.background = 'rgba(255,255,255,.9)';
-    setTimeout(() => { flash.style.background = 'rgba(255,255,255,0)'; }, 100);
+    const timeout = window.setTimeout(() => {
+      flash.style.background = 'rgba(255,255,255,0)';
+      pendingFlashes.delete(timeout);
+    }, 100);
+    pendingFlashes.add(timeout);
   }
-  const period = Math.max(500, 2400 - Math.min(90, (opts.intensity ?? 50)) * 16);
+  const intensity = clamp(opts.intensity, 50);
+  const period = Math.max(500, 2400 - intensity * 16);
   timer = window.setInterval(() => {
     strike();
-    if (Math.random() < 0.35) setTimeout(strike, 120);
+    if (Math.random() < 0.35) {
+      const timeout = window.setTimeout(() => {
+        pendingFlashes.delete(timeout);
+        strike();
+      }, 120);
+      pendingFlashes.add(timeout);
+    }
   }, period);
-  return () => { if (timer) clearInterval(timer); root.remove(); };
+  return () => {
+    if (timer) clearInterval(timer);
+    pendingFlashes.forEach(clearTimeout);
+    pendingFlashes.clear();
+    root.remove();
+  };
 }
 
 
